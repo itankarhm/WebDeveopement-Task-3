@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling & JavaScript</title>
+  <style>
+    /* Global Styling */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: #f4f9fc;
+      color: #333;
+    }
+
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 20px;
+      font-size: 1.5rem;
+    }
+
+    /* Image Carousel */
+    .carousel {
+      position: relative;
+      max-width: 500px;
+      margin: 30px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    .carousel img {
+      width: 100%;
+      display: none;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* API Section */
+    .api-section {
+      margin: 30px auto;
+      padding: 20px;
+      max-width: 600px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    button.fetch {
+      padding: 10px 20px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        font-size: 1.2rem;
+      }
+      .carousel {
+        max-width: 90%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        font-size: 1rem;
+        padding: 15px;
+      }
+      button.fetch {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>🌐 Advanced Styling & JavaScript Demo</header>
+
+  <!-- Image Carousel -->
+  <section class="carousel">
+    <img src="https://picsum.photos/id/1018/600/400" class="active" alt="Image 1">
+    <img src="https://picsum.photos/id/1025/600/400" alt="Image 2">
+    <img src="https://picsum.photos/id/1039/600/400" alt="Image 3">
+    <button class="prev">⟨</button>
+    <button class="next">⟩</button>
+  </section>
+
+  <!-- API Fetch Section -->
+  <section class="api-section">
+    <h2>😂 Random Joke Generator</h2>
+    <p id="joke">Click the button to load a joke!</p>
+    <button class="fetch">Get Joke</button>
+  </section>
+
+  <script>
+    // ========== Image Carousel ==========
+    const images = document.querySelectorAll('.carousel img');
+    let current = 0;
+
+    function showImage(index) {
+      images.forEach(img => img.classList.remove('active'));
+      images[index].classList.add('active');
+    }
+
+    document.querySelector('.prev').addEventListener('click', () => {
+      current = (current === 0) ? images.length - 1 : current - 1;
+      showImage(current);
+    });
+
+    document.querySelector('.next').addEventListener('click', () => {
+      current = (current === images.length - 1) ? 0 : current + 1;
+      showImage(current);
+    });
+
+    // Auto-rotate every 3s
+    setInterval(() => {
+      current = (current === images.length - 1) ? 0 : current + 1;
+      showImage(current);
+    }, 3000);
+
+    // ========== Fetch Data from API ==========
+    document.querySelector('.fetch').addEventListener('click', async () => {
+      const res = await fetch('https://official-joke-api.appspot.com/random_joke');
+      const data = await res.json();
+      document.getElementById('joke').textContent = data.setup + " - " + data.punchline;
+    });
+  </script>
+</body>
+</html>
